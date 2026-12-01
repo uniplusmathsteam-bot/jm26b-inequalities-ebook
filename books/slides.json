@@ -9,6 +9,16 @@
       "year": 2025,
       "href": "books/jm1517/class/slides.html",
       "cover": "books/jm1517/class/thumbs/S01.jpg"
+    },
+    {
+      "id": "jm3031",
+      "form": "S3",
+      "code": "JM30 + JM31",
+      "title": "Probability and Central Tendency Intensive Class",
+      "topic": "Probability counting tables tree diagrams expected value mean median mode quartiles Manim slides",
+      "year": 2026,
+      "href": "books/jm3031/class/slides.html",
+      "cover": "books/jm3031/class/thumbs/S01.jpg"
     }
   ]
 }

@@ -95,11 +95,13 @@
     <button type="button" class="swatch" data-color="#1f6fe0" style="background:#1f6fe0" title="Blue"></button>
     <button type="button" class="swatch" data-color="#1a9a3a" style="background:#1a9a3a" title="Green"></button>
     <button type="button" class="swatch" data-color="#111111" style="background:#111111" title="Black"></button>
+    <button type="button" id="snap" class="on" title="Draw, then hold still: lines, triangles, circles and boxes become perfect (S)">Snap</button>
     <button type="button" id="undo" title="Undo (Ctrl+Z)">Undo</button>
     <button type="button" id="clear" title="Clear this slide's ink (C)">Clear</button>
   </div>
 </div></main>
 <footer id="strip"></footer>
+<script type="module" src="../../../engine/slides/pen-snap.js"></script>
 <script>
 const TITLES = [
   "Title",
@@ -251,6 +253,9 @@ let color = "#e8211c";
 let penSeen = false;
 const strokes = {};
 let live = null;
+// Hold-to-snap shapes (engine/slides/pen-snap.js, a module, so it is set up on first use).
+let snapper = null;
+const snap = () => (snapper ||= window.PenSnap?.setup({ stage, redraw: drawInk }));
 
 // The deck letterboxes its 16:9 slide inside the stage; ink is stored in that slide's 0..1 coordinates.
 function slideRect() {
@@ -360,6 +365,7 @@ ink.addEventListener("pointerdown", (e) => {
   try { ink.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
   live = { id: e.pointerId, stroke: { color, pts: [at(e)] } };
   (strokes[current] ||= []).push(live.stroke);
+  snap()?.start(live.stroke, e);
   drawInk();
 });
 ink.addEventListener("pointermove", (e) => {
@@ -373,11 +379,12 @@ ink.addEventListener("pointermove", (e) => {
     return;
   }
   if (!live || e.pointerId !== live.id) return;
+  if (snap()?.move(live.stroke, e, at(e))) { drawInk(); return; }
   const batch = e.getCoalescedEvents?.();
   for (const ev of batch?.length ? batch : [e]) live.stroke.pts.push(at(ev));
   drawInk();
 });
-const end = (e) => { if (live && e.pointerId === live.id) live = null; };
+const end = (e) => { if (live && e.pointerId === live.id) { snap()?.end(); live = null; } };
 ink.addEventListener("pointerup", end);
 ink.addEventListener("pointercancel", end);
 ink.addEventListener("pointerleave", () => {
@@ -391,6 +398,8 @@ document.addEventListener("webkitfullscreenchange", () => requestAnimationFrame(
 
 document.getElementById("pointer").addEventListener("click", () => setMode("pointer"));
 document.getElementById("pen").addEventListener("click", () => setMode("pen"));
+document.getElementById("snap").addEventListener("click", (e) => { const s = snap(); if (s) e.currentTarget.classList.toggle("on", s.toggle()); });
+if (localStorage.getItem("slides-pen-snap") === "off") document.getElementById("snap").classList.remove("on");
 document.getElementById("undo").addEventListener("click", () => { strokes[current]?.pop(); drawInk(); });
 document.getElementById("clear").addEventListener("click", () => { strokes[current] = []; drawInk(); });
 document.querySelectorAll(".tools .swatch").forEach((b) => b.addEventListener("click", () => {
@@ -408,6 +417,7 @@ function toolKeys(e) {
   else if (k === "p") setMode("pointer");
   else if (k === "d") setMode("pen");
   else if (k === "c") { strokes[current] = []; drawInk(); }
+  else if (k === "s") document.getElementById("snap").click();
   else if (k === "q") showMenu();
   else if (k === "escape" && !menu.hidden) showMenu(false);
   else if (k === "escape" && mode) setMode(mode);
