@@ -196,6 +196,27 @@ body[data-mode="laser"] #viewport { cursor: crosshair; }
 }
 .media.playing .media-play { opacity: 0.6; }
 
+/* Opens a panel's interactive explorer (book.json "explorers"); sits on the panel's top edge. */
+.explore-btn {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 9px 0 6px;
+  border-radius: 12px;
+  border: 1.5px solid #f0a030;
+  background: #fff4e0;
+  color: #9a5b00;
+  font: 700 11px/1 var(--font-ui);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+.explore-btn svg { width: 15px; height: 15px; }
+
 /* Concept films shown before the printed pages. */
 .concept { position: absolute; inset: 0; display: flex; flex-direction: column; background: #0f172a; }
 .concept video { flex: 1; min-height: 0; width: 100%; object-fit: contain; background: #0f172a; }

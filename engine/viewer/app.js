@@ -6,6 +6,7 @@ import {
 } from "./answers.js";
 import { renderLinks, clearLinks } from "./links.js";
 import { addMedia, toggleMedia } from "./media.js";
+import { addExplorers, explorerTitle } from "./explorers.js";
 import { openGuide } from "./guide.js";
 import { addInfographics } from "../infographic/infographic.js";
 import { END_PAGES, mountEndPage } from "./endpages.js";
@@ -228,6 +229,7 @@ function buildPages() {
     overlay.className = "overlay";
     buildOverlay(page, overlay);
     addMedia(page.page, overlay);
+    addExplorers(page.page, overlay);
     addInfographics(page, overlay);
     ink.setText(sheet.dataset.key, page.text);
     sheet.append(pageBackground(pageImage(page.page)), overlay, ...makeCanvases());
@@ -1044,7 +1046,7 @@ function questionLabel(id) {
 
 function openGraphic(id) {
   const drawer = document.getElementById("graphic");
-  document.getElementById("graphic-title").textContent = `${questionLabel(id)}: interactive graphic`;
+  document.getElementById("graphic-title").textContent = explorerTitle(id) || `${questionLabel(id)}: interactive graphic`;
   mountGraphic(id, document.getElementById("graphic-body"));
   drawer.classList.add("open");
   drawer.setAttribute("aria-hidden", "false");

@@ -1,0 +1,363 @@
+{
+  "id": "sm14",
+  "form": "S5",
+  "code": "SM14",
+  "title": "Application of Trigonometry in 3D",
+  "topic": "Trigonometry",
+  "year": 2026,
+  "status": "live",
+  "storage": "sm14",
+  "source": {
+    "que": "source/Rev Set - SM14 Application of Trigonometry in 3D (QUE) 1.pdf",
+    "ans": "source/Rev Set - SM14 Application of Trigonometry in 3D (ANS) 1.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "lq",
+      "label": "Long Questions"
+    },
+    {
+      "id": "mc",
+      "label": "MC"
+    }
+  ],
+  "continuation": {
+    "top": 96,
+    "x": 48,
+    "width": 499,
+    "bottom": 812
+  },
+  "extract": {
+    "zoom": 3,
+    "regionX": [
+      66,
+      546
+    ],
+    "footer": 822,
+    "questions": [
+      {
+        "id": "q1",
+        "page": 3,
+        "label": "1",
+        "section": "lq"
+      },
+      {
+        "id": "q2",
+        "page": 3,
+        "label": "2",
+        "section": "lq"
+      },
+      {
+        "id": "q3",
+        "page": 4,
+        "label": "3",
+        "section": "lq"
+      },
+      {
+        "id": "q4",
+        "page": 5,
+        "label": "4",
+        "section": "lq"
+      },
+      {
+        "id": "q5",
+        "page": 6,
+        "label": "5",
+        "section": "lq"
+      },
+      {
+        "id": "q6",
+        "page": 7,
+        "label": "6",
+        "section": "lq"
+      },
+      {
+        "id": "q7",
+        "page": 8,
+        "label": "7",
+        "section": "lq"
+      },
+      {
+        "id": "q8",
+        "page": 9,
+        "label": "8",
+        "section": "lq"
+      },
+      {
+        "id": "q8b",
+        "page": 10,
+        "label": "8(b)",
+        "section": "lq"
+      },
+      {
+        "id": "q9",
+        "page": 11,
+        "label": "9",
+        "section": "lq"
+      },
+      {
+        "id": "q9b",
+        "page": 12,
+        "label": "9(b)(ii)",
+        "section": "lq"
+      },
+      {
+        "id": "q10",
+        "page": 13,
+        "label": "10",
+        "section": "lq"
+      },
+      {
+        "id": "q11",
+        "page": 14,
+        "label": "11",
+        "section": "lq"
+      },
+      {
+        "id": "q12",
+        "page": 15,
+        "label": "12",
+        "section": "mc"
+      },
+      {
+        "id": "q13",
+        "page": 15,
+        "label": "13",
+        "section": "mc"
+      },
+      {
+        "id": "q14",
+        "page": 15,
+        "label": "14",
+        "section": "mc"
+      },
+      {
+        "id": "q15",
+        "page": 16,
+        "label": "15",
+        "section": "mc"
+      },
+      {
+        "id": "q16",
+        "page": 16,
+        "label": "16",
+        "section": "mc"
+      }
+    ],
+    "anchors": {},
+    "fixedAnchors": {
+      "q8b": [
+        80.0,
+        90.0
+      ],
+      "q9b": [
+        76.0,
+        86.0
+      ]
+    },
+    "overrides": {
+      "q1": {
+        "region": [
+          60.0,
+          154.0,
+          420.0,
+          422.0
+        ]
+      },
+      "q2": {
+        "region": [
+          60.0,
+          517.0,
+          400.0,
+          812.0
+        ]
+      },
+      "q3": {
+        "region": [
+          60.0,
+          228.0,
+          430.0,
+          812.0
+        ]
+      },
+      "q4": {
+        "region": [
+          60.0,
+          325.0,
+          550.0,
+          812.0
+        ]
+      },
+      "q5": {
+        "region": [
+          60.0,
+          187.0,
+          415.0,
+          812.0
+        ]
+      },
+      "q6": {
+        "region": [
+          60.0,
+          408.0,
+          552.0,
+          812.0
+        ]
+      },
+      "q7": {
+        "region": [
+          60.0,
+          453.0,
+          550.0,
+          812.0
+        ]
+      },
+      "q8": {
+        "region": [
+          60.0,
+          372.0,
+          550.0,
+          812.0
+        ]
+      },
+      "q8b": {
+        "region": [
+          60.0,
+          92.0,
+          550.0,
+          812.0
+        ]
+      },
+      "q9": {
+        "region": [
+          60.0,
+          522.0,
+          550.0,
+          812.0
+        ]
+      },
+      "q9b": {
+        "region": [
+          60.0,
+          88.0,
+          550.0,
+          812.0
+        ]
+      },
+      "q10": {
+        "region": [
+          60.0,
+          382.0,
+          425.0,
+          812.0
+        ]
+      },
+      "q11": {
+        "region": [
+          60.0,
+          184.0,
+          418.0,
+          812.0
+        ]
+      },
+      "q12": {
+        "region": [
+          60.0,
+          196.0,
+          358.0,
+          304.0
+        ]
+      },
+      "q13": {
+        "region": [
+          150.0,
+          388.0,
+          356.0,
+          552.0
+        ]
+      },
+      "q14": {
+        "region": [
+          116.0,
+          596.0,
+          354.0,
+          808.0
+        ]
+      },
+      "q15": {
+        "region": [
+          165.0,
+          100.0,
+          349.0,
+          366.0
+        ]
+      },
+      "q16": {
+        "region": [
+          60.0,
+          506.0,
+          348.0,
+          808.0
+        ]
+      }
+    }
+  },
+  "explorers": [
+    {
+      "page": 1,
+      "at": [
+        500,
+        164
+      ],
+      "graphic": "projection",
+      "title": "Projection: 3D explorer"
+    },
+    {
+      "page": 1,
+      "at": [
+        500,
+        383
+      ],
+      "graphic": "threePerp",
+      "title": "Three Perpendicular Theorem: 3D explorer"
+    },
+    {
+      "page": 1,
+      "at": [
+        500,
+        638
+      ],
+      "graphic": "linePlane",
+      "title": "Angle between line and plane: 3D explorer"
+    },
+    {
+      "page": 2,
+      "at": [
+        505,
+        112
+      ],
+      "graphic": "heightVolume",
+      "title": "Height and Volume = Volume: 3D explorer"
+    },
+    {
+      "page": 2,
+      "at": [
+        505,
+        259
+      ],
+      "graphic": "planePlane",
+      "title": "Angle between plane and plane: 3D explorer"
+    },
+    {
+      "page": 2,
+      "at": [
+        505,
+        460
+      ],
+      "graphic": "extendPlane",
+      "title": "Extend the plane to find 相交線: 3D explorer"
+    }
+  ],
+  "answerScale": 0.85
+}

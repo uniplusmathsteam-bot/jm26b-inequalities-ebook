@@ -33,6 +33,7 @@ Live site: <https://uniplusmathsteam-bot.github.io/jm26b-inequalities-ebook/>. I
 | `jm30a` | S3 JM30 (A) Probabilities | live |
 | `jm30b` | S3 JM30 (B) Probabilities | live |
 | `jm30c` | S3 JM30 (C) Probabilities | live |
+| `sm14` | S5 SM14 Application of Trigonometry in 3D | live |
 
 The library lists the books in `books/catalog.json`; each book's details are in `books/<id>/book.json`.
 
