@@ -15,13 +15,13 @@ from pathlib import Path
 import imageio_ffmpeg
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / "books" / "jm3031" / "reference" / "class" / "preview"
 
 
 def main():
     dry = "--dry" in sys.argv
     args = [a for a in sys.argv[1:] if a != "--dry"]
     script, scenes = args[0], args[1:]
+    WORK = ROOT / "books" / script.split("_")[0] / "reference" / "class" / "preview"
     WORK.mkdir(parents=True, exist_ok=True)
     tex = WORK / f"tex_{Path(script).stem}"
     tex.mkdir(exist_ok=True)

@@ -19,9 +19,16 @@ from manim import (
 from manim_slides import Slide
 
 ROOT = Path(__file__).resolve().parents[2]
-BOOK = ROOT / "books" / "jm3031"
-QUE = BOOK / "source" / "S3 Intensive Set - JM30 and JM31 (QUE) (1).pdf"
-ANS = BOOK / "source" / "S3 Intensive Set - JM30 and JM31 (ANS).pdf"
+# TEACH_DECK picks the booklet; deck modules set it before importing this engine
+DECKS = {
+    "jm3031": ("S3 Intensive Set - JM30 and JM31 (QUE) (1).pdf", "S3 Intensive Set - JM30 and JM31 (ANS).pdf"),
+    "jm1213": ("Intensive Set_JM12 + JM 13_(QUE).pdf", "Intensive Set_JM12 + JM 13_(ANS).pdf"),
+}
+DECK_ID = os.environ.get("TEACH_DECK", "jm3031")
+BOOK = ROOT / "books" / DECK_ID
+QUE = BOOK / "source" / DECKS[DECK_ID][0]
+ANS = BOOK / "source" / DECKS[DECK_ID][1]
+ORDER_MODULE = f"{DECK_ID}_deck_order"
 CROPS = BOOK / "reference" / "class" / "crops2"
 AUDIT_LOG = BOOK / "reference" / "class" / "layout-audit.log"
 STRICT = os.environ.get("JM3031_STRICT_AUDIT", "1") == "1"
@@ -299,7 +306,7 @@ class LayoutError(RuntimeError):
 class Crop:
     """A rectangle of the QUE PDF placed at a fixed scale; phrases can be washed with highlighter."""
 
-    def __init__(self, scene, page, rect, x, y, scale=1.3, transparent=True, hide=(), ans=False):
+    def __init__(self, scene, page, rect, x, y, scale=1.3, transparent=True, hide=(), ans=False, src=None):
         import fitz
         from PIL import Image
 
@@ -307,9 +314,9 @@ class Crop:
         CROPS.mkdir(parents=True, exist_ok=True)
         zoom = 2 * scale * config.pixel_width / 1920
         tag = "".join(f"_h{'-'.join(str(round(v)) for v in h)}" for h in hide)
-        name = f"{'a' if ans else 'p'}{page}_{'_'.join(str(round(v)) for v in rect)}_{zoom:.3f}_{int(transparent)}{tag}.png"
+        name = f"{Path(src).stem + '_' if src else 'a' if ans else 'p'}{page}_{'_'.join(str(round(v)) for v in rect)}_{zoom:.3f}_{int(transparent)}{tag}.png"
         path = CROPS / name
-        doc = fitz.open(ANS if ans else QUE)
+        doc = fitz.open(src or (ANS if ans else QUE))
         self.page = doc[page - 1]
         if not path.exists():
             pix = self.page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), clip=fitz.Rect(*rect), alpha=False)
@@ -525,7 +532,9 @@ class TeachSlide(Slide):
         self.zones.pop(id(mob), None)
 
     def head(self):
-        from jm3031_deck_order import DECK, NAMES
+        import importlib
+        order = importlib.import_module(ORDER_MODULE)
+        DECK, NAMES = order.DECK, order.NAMES
         name = type(self).__name__
         return f"Slide {DECK.index(name) + 1}/{len(DECK)}: {NAMES.get(name, name)}"
 

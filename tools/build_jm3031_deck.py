@@ -1,6 +1,6 @@
 """Build and publish the JM30 JM31 Intensive probability class deck.
 
-    python -X utf8 tools/build_jm3031_deck.py [--workers 4] [-r 1920,1080] [--no-publish] [scene ...]
+    python -X utf8 tools/build_jm3031_deck.py [--workers 4] [-r 1920,1080] [--no-publish] [--deck jm1213] [scene ...]
 
 Renders tools/manim/jm3031_deck.py (manim-slides scenes) in books/jm3031/reference/class/deck,
 which is gitignored, converts them with `manim-slides convert` into one offline HTML deck, then
@@ -18,13 +18,20 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import importlib
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools" / "manim"))
-from jm3031_deck_order import DECK  # noqa: E402
-from jm3031_deck import SCENE_SCRIPT  # noqa: E402
+DECK_ID = sys.argv[sys.argv.index("--deck") + 1] if "--deck" in sys.argv else "jm3031"
+os.environ["TEACH_DECK"] = DECK_ID
+DECK = importlib.import_module(f"{DECK_ID}_deck_order").DECK
+SCENE_SCRIPT = importlib.import_module(f"{DECK_ID}_deck").SCENE_SCRIPT
+MAIN_SCRIPT = f"{DECK_ID}_deck.py"
+DECK_TITLE = {"jm3031": "JM30 + JM31 Intensive: Probability",
+              "jm1213": "JM12 + JM13 Intensive: Identities, Factorization, Algebraic Fractions and Formulae"}[DECK_ID]
 
-BUILD = ROOT / "books" / "jm3031" / "reference" / "class" / "deck"
-OUT = ROOT / "books" / "jm3031" / "class"
+BUILD = ROOT / "books" / DECK_ID / "reference" / "class" / "deck"
+OUT = ROOT / "books" / DECK_ID / "class"
 MANIM = ROOT / "tools" / "manim"
 SECTION = re.compile(r'<section[^>]*data-background-video="([^"]+)"[\s\S]*?<aside class="notes"[^>]*>Slide (\d+)/(\d+):')
 
@@ -54,7 +61,7 @@ def merge_media():
         if src.is_dir():
             shutil.copytree(src, dst, dirs_exist_ok=True)
     # manim-slides convert resolves clips from jm3031_deck.py, not the per-group render modules.
-    flat = BUILD / "media" / "videos" / "jm3031_deck" / "1080p30"
+    flat = BUILD / "media" / "videos" / f"{DECK_ID}_deck" / "1080p30"
     flat.mkdir(parents=True, exist_ok=True)
     for mdir in sorted(BUILD.glob("media[0-9]*")):
         for mp4 in mdir.glob("videos/*/1080p30/*.mp4"):
@@ -90,6 +97,43 @@ def publish():
                         "-frames:v", "1", str(final)], check=True)
     files = [f for f in (OUT / "deck").rglob("*") if f.is_file()]
     print(f"{len(last)} thumbnails, deck {len(files)} files, {sum(f.stat().st_size for f in files) / 2**20:.1f} MB -> {OUT}")
+    write_slides_html()
+
+
+def write_slides_html():
+    """Copy the jm3031 viewer (pen, snap, question menu) and swap in this deck's titles."""
+    import json
+    from importlib import import_module
+
+    order = import_module(f"{DECK_ID}_deck_order")
+    titles = [order.NAMES[s] for s in DECK]
+    src = (ROOT / "books" / "jm3031" / "class" / "slides.html").read_text(encoding="utf-8")
+    heading = {
+        "jm3031": ("JM30 + JM31 intensive · key concepts + 7 groups",
+                   "JM30 + JM31 intensive class: Key concepts and seven learning points"),
+        "jm1213": ("JM12 + JM13 intensive · key concepts + 7 groups",
+                   "JM12 + JM13 intensive class: Identities, factorization, fractions and formulae"),
+    }[DECK_ID]
+    html = src.replace("JM30 + JM31 intensive · key concepts + 7 groups", heading[0])
+    html = html.replace("JM30 + JM31 intensive class: Key concepts and seven learning points", heading[1])
+    block = "const TITLES = [\n" + "".join(f"  {json.dumps(t)},\n" for t in titles) + "];"
+    html, n = re.subn(r"const TITLES = \[[\s\S]*?\n\];", lambda m: block, html, count=1)
+    if n != 1:
+        raise SystemExit(f"slides.html TITLES replace failed ({n})")
+    parts = []
+    if "KATitle" in DECK:
+        parts.append(["JM12 Factorization & identities", DECK.index("KATitle")])
+    if "KBTitle" in DECK:
+        parts.append(["JM13 Fractions & formulae", DECK.index("KBTitle")])
+    if "KPTitle" in DECK:
+        parts.append(["Probability", DECK.index("KPTitle")])
+    if "KSTitle" in DECK:
+        parts.append(["Statistics", DECK.index("KSTitle")])
+    html, n = re.subn(r"const PARTS = \[.*?\];", lambda m: f"const PARTS = {json.dumps(parts)};", html, count=1)
+    if n != 1:
+        raise SystemExit(f"slides.html PARTS replace failed ({n})")
+    (OUT / "slides.html").write_text(html, encoding="utf-8")
+    print("wrote", OUT / "slides.html")
 
 
 def main():
@@ -97,16 +141,17 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("-r", "--resolution", default="1920,1080")
     ap.add_argument("--no-publish", action="store_true")
+    ap.add_argument("--deck", default="jm3031")
     ap.add_argument("scenes", nargs="*")
     args = ap.parse_args()
     BUILD.mkdir(parents=True, exist_ok=True)
-    (ROOT / "books" / "jm3031" / "reference" / "class" / "layout-audit.log").unlink(missing_ok=True)
+    (ROOT / "books" / DECK_ID / "reference" / "class" / "layout-audit.log").unlink(missing_ok=True)
     if not args.scenes:
         shutil.rmtree(BUILD / "slides", ignore_errors=True)
     todo = args.scenes or DECK
     buckets: dict[str, list[str]] = {}
     for scene in todo:
-        script = SCENE_SCRIPT.get(scene, "jm3031_deck.py")
+        script = SCENE_SCRIPT.get(scene, MAIN_SCRIPT)
         buckets.setdefault(script, []).append(scene)
 
     def render(job):
@@ -125,6 +170,7 @@ def main():
             PYTHONPATH=manim_path + (os.pathsep + os.environ["PYTHONPATH"] if os.environ.get("PYTHONPATH") else ""),
             MANIM_TEX_TEMPLATE_CACHE=str(tex),
             JM3031_STRICT_AUDIT=os.environ.get("JM3031_STRICT_AUDIT", "1"),
+            TEACH_DECK=DECK_ID,
         )
         code = run(cmd, BUILD / f"render{k}_{Path(script).stem}.log", env=env)
         print(f"worker {k} ({script}): {' '.join(scenes)} -> exit {code}", flush=True)
@@ -144,7 +190,7 @@ def main():
     shutil.rmtree(BUILD / "index_assets", ignore_errors=True)
     (BUILD / "index.html").unlink(missing_ok=True)
     cmd = [sys.executable, "-X", "utf8", "-m", "manim_slides", "convert", "--to", "html", "--offline",
-           "-ctitle=JM30 + JM31 Intensive: Probability", "-cprogress=true", "-chash=true", "-ccontrols=true",
+           f"-ctitle={DECK_TITLE}", "-cprogress=true", "-chash=true", "-ccontrols=true",
            "-cbackground_color=#ffffff", *DECK, "index.html"]
     code = run(cmd, BUILD / "convert.log",)
     print("convert -> exit", code)

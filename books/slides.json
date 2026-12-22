@@ -1,6 +1,16 @@
 {
   "slides": [
     {
+      "id": "jm1213",
+      "form": "S3",
+      "code": "JM12 + JM13",
+      "title": "Identities, Factorization and Formulae Intensive Class",
+      "topic": "Identities factorization algebraic fractions formulae change of subject substitution Manim slides",
+      "year": 2026,
+      "href": "books/jm1213/class/slides.html",
+      "cover": "books/jm1213/class/thumbs/S01.jpg"
+    },
+    {
       "id": "jm1517",
       "form": "S3",
       "code": "JM15 + JM17",
