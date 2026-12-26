@@ -80,23 +80,25 @@ class S5(TeachSlide):
         self.done()
 
 
-class Q7(TeachSlide):
+class Q5(TeachSlide):
     def construct(self):
-        stem, opts = self.mc("MC Question 7", 6, (44, 560, 228, 584), (68, 595, 219, 665))
+        stem, opts = self.mc("MC Question 5", 6, (44, 139, 240, 159), (68, 171, 199, 241))
         B = Board(self, x=290, y=stem.bottom + 16, eq_x=320, right=940, size=19, pitch=34)
         c = {1: RED, 2: BLUE}
 
-        self.click("Read the question: five terms, so group 3 + 2.")
-        self.hl(stem, stem.wash(rect=(69, 563, 226, 581), color="yellow"))
-        self.show(B.line(text=r"$3m^2 - 5mn + 2n^2 + m - n$"))
-        self.show(B.line(rhs=r"$= [[1|(3m^2 - 5mn + 2n^2)]] + [[2|(m - n)]]$", colors=c))
+        self.click("Read the question: four terms, grouped 2 + 2.")
+        self.hl(stem, stem.wash(rect=(69, 142, 164, 157), color="yellow"))
+        self.show(B.line(text=r"$p^2 - q^2 - p - q$"))
 
-        self.click("Factorize the first three terms by the cross method.")
-        self.show(B.line(rhs=r"$= [[1|(m - n)(3m - 2n)]] + [[2|(m - n)]]$", colors=c))
+        self.click("Take out −1 from the last two terms: both signs inside the bracket change.")
+        self.show(B.line(rhs=r"$= [[1|(p^2 - q^2)]] - [[2|(p + q)]]$", colors=c))
 
-        self.click("Take out the common factor (m − n). Remember the 1 that is left.")
-        self.show(B.line(rhs=r"$= (m - n)(3m - 2n + 1)$"))
-        self.answer(B, opts, (68, 596, 218, 611), "A", x=290)
+        self.click("Difference of two squares: a² − b² = (a + b)(a − b).")
+        self.show(B.line(rhs=r"$= [[1|(p + q)(p - q)]] - [[2|(p + q)]]$", colors=c))
+
+        self.click("Take out the common factor (p + q). Remember the 1 that is left.")
+        self.show(B.line(rhs=r"$= (p + q)(p - q - 1)$"))
+        self.answer(B, opts, (69, 173, 197, 185), "A", x=290)
         self.done()
 
 

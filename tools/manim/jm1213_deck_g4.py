@@ -1,4 +1,4 @@
-"""Group 4 — algebraic fractions: factorize and cancel, use the L.C.M., simplify complex fractions."""
+"""Group 4 — algebraic fractions: factorize and cancel, use the L.C.M., mixed operations."""
 
 import os
 
@@ -54,28 +54,29 @@ class Q24(TeachSlide):
         self.done()
 
 
-class S49(TeachSlide):
+class S45(TeachSlide):
     def construct(self):
-        self.add(self.title("Long Question 49"))
-        q = Crop(self, 39, (42, 404, 257, 449), 40, 54, 1.6)
+        self.add(self.title("Long Question 45"))
+        q = Crop(self, 37, (41, 427, 236, 458), 40, 54, 1.5)
         self.add(q.img)
-        B = Board(self, x=110, y=q.bottom + 18, eq_x=300, right=940, size=19, pitch=50, gap=14)
+        B = Board(self, x=110, y=q.bottom + 16, eq_x=140, right=940, size=19, pitch=50, gap=13)
         c = {1: RED, 2: BLUE}
 
-        self.click("Complex fraction: start from the innermost fraction.")
-        self.hl(q, q.wash(rect=(236, 427, 256, 448), color="yellow"))
-        self.show(B.line(lhs=r"$1 + \dfrac{1}{x}$", rhs=r"$= \dfrac{x + 1}{x}$"))
+        self.click("Multiply before subtracting.")
+        self.hl(q, q.wash(rect=(115, 429, 192, 456), color="yellow"))
+        self.show(B.line(text=r"$\dfrac{3p - 3q}{6p^2 + 6pq} \times \dfrac{p^2}{p - q} - \dfrac{1}{p + q}$"))
 
-        self.click("Dividing by a fraction is multiplying by its reciprocal.")
-        self.show(B.line(lhs=r"$\dfrac{1}{1 + \frac{1}{x}}$", rhs=r"$= 1 \div \dfrac{x + 1}{x} = [[1|\dfrac{x}{x + 1}]]$", colors=c))
+        self.click("Take out the common factors 3 and 6p.")
+        self.show(B.line(rhs=r"$= \dfrac{[[1|3(p - q)]]}{[[1|6p(p + q)]]} \times \dfrac{p^2}{p - q} - \dfrac{1}{p + q}$", colors=c))
 
-        self.click("Next layer out: 1 + x/(x + 1).")
-        self.hl(q, q.wash(rect=(225, 418, 256, 448), color="blue"))
-        self.show(B.line(lhs=r"$1 + [[1|\dfrac{x}{x + 1}]]$", rhs=r"$= \dfrac{x + 1 + x}{x + 1} = [[2|\dfrac{2x + 1}{x + 1}]]$", colors=c))
+        self.click("Cancel (p − q) and 3p.")
+        self.show(B.line(rhs=r"$= \dfrac{p}{2(p + q)} - \dfrac{1}{p + q}$"))
 
-        self.click("Outermost layer: take the reciprocal again.")
-        self.show(B.line(lhs=r"$\dfrac{1}{1 + \frac{1}{1 + \frac{1}{x}}}$",
-                         rhs=r"$= 1 \div [[2|\dfrac{2x + 1}{x + 1}]] = \U{\dfrac{x + 1}{2x + 1}}$", colors=c))
+        self.click("The L.C.M. of the denominators is 2(p + q).")
+        self.show(B.line(rhs=r"$= \dfrac{p}{2(p + q)} - \dfrac{[[2|2]]}{[[2|2]](p + q)}$", colors=c))
+
+        self.click("Subtract the numerators.")
+        self.show(B.line(rhs=r"$= \U{\dfrac{p - 2}{2(p + q)}}$"))
         self.done()
 
 
@@ -121,25 +122,27 @@ class Q25(TeachSlide):
         self.done()
 
 
-class S53(TeachSlide):
+class S46(TeachSlide):
     def construct(self):
-        self.add(self.title("Long Question 53"))
-        q = Crop(self, 43, (43, 56, 217, 105), 40, 54, 1.5)
+        self.add(self.title("Long Question 46"))
+        q = Crop(self, 38, (43, 92, 240, 121), 40, 54, 1.5)
         self.add(q.img)
-        B = Board(self, x=90, y=q.bottom + 16, eq_x=260, right=940, size=19, pitch=50, gap=13)
+        B = Board(self, x=110, y=q.bottom + 16, eq_x=140, right=940, size=19, pitch=50, gap=13)
         c = {1: RED, 2: BLUE}
 
-        self.click("Work out the numerator first.")
-        self.hl(q, q.wash(rect=(179, 57, 214, 78), color="yellow"))
-        self.show(B.line(lhs=r"Numerator", rhs=r"$= \dfrac{1}{x} + \dfrac{1}{y} = [[1|\dfrac{x + y}{xy}]]$", colors=c))
+        self.click("Divide before subtracting.")
+        self.hl(q, q.wash(rect=(117, 94, 197, 119), color="yellow"))
+        self.show(B.line(text=r"$\dfrac{(m + n)^2}{m^2 - n^2} \div \dfrac{m + n}{m - n} - \dfrac{m}{m + n}$"))
 
-        self.click("Then the denominator: factorize the difference of two squares.")
-        self.hl(q, q.wash(rect=(179, 80, 214, 103), color="blue"))
-        self.show(B.line(lhs=r"Denominator", rhs=r"$= \dfrac{1}{x^2} - \dfrac{1}{y^2} = \dfrac{y^2 - x^2}{x^2y^2} = [[2|\dfrac{(y + x)(y - x)}{x^2y^2}]]$", colors=c))
+        self.click("Factorize m² − n² (difference of two squares). Change ÷ into × the reciprocal.")
+        self.show(B.line(rhs=r"$= \dfrac{(m + n)^2}{[[1|(m + n)(m - n)]]} \times [[2|\dfrac{m - n}{m + n}]] - \dfrac{m}{m + n}$", colors=c))
 
-        self.click("Dividing by a fraction is multiplying by its reciprocal.")
-        self.show(B.line(lhs=r"$\therefore$ Fraction", rhs=r"$= [[1|\dfrac{x + y}{xy}]] \times [[2|\dfrac{x^2y^2}{(x + y)(y - x)}]]$", colors=c))
+        self.click("Everything in the product cancels, which leaves 1, not 0.")
+        self.show(B.line(rhs=r"$= [[1|1]] - \dfrac{m}{m + n}$", colors=c))
 
-        self.click("Cancel (x + y) and xy.")
-        self.show(B.line(rhs=r"$= \U{\dfrac{xy}{y - x}}$"))
+        self.click("Write 1 with the denominator m + n.")
+        self.show(B.line(rhs=r"$= \dfrac{[[1|m + n]]}{[[1|m + n]]} - \dfrac{m}{m + n}$", colors=c))
+
+        self.click("Subtract the numerators.")
+        self.show(B.line(rhs=r"$= \U{\dfrac{n}{m + n}}$"))
         self.done()

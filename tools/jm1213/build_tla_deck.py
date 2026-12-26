@@ -35,7 +35,7 @@ G = {
         "Work out L.H.S. and R.H.S. separately; prove vs determine; fraction type",
         span((17, 19)), span((16, 24)), 4, "Three statements show an identity, a false statement and an equation side by side"),
     4: ("Algebraic fractions",
-        "Factorize then cancel; L.C.M. for + and −; complex fractions from the innermost layer",
+        "Factorize then cancel; L.C.M. for + and −; mixed operations: × and ÷ before + and −",
         span((20, 25)), span((39, 53)), 4, "Needs a common factor, grouping and cancelling in one question"),
     5: ("Substitution",
         "Put each value in brackets, then solve; word problems",
@@ -116,7 +116,9 @@ def main():
                 label(PICKS[g][0]), ", ".join(map(label, PICKS[g][1:])), why]
         for j, v in enumerate(vals, 1):
             ws2.cell(row=i, column=j, value=v).alignment = WRAP
-    notes = ["Answer key: MC 29 is printed as A, but its working gives u = −1, which is B. The slides use B.",
+    notes = ["Not used, because the S2 JM12 / JM13 notes do not cover them: MC 7 and Long 7(b), (c) need the cross method; "
+             "Long 49 to 53 are stacked fractions.",
+             "Answer key: MC 29 is printed as A, but its working gives u = −1, which is B. The slides use B.",
              "Answer key: the working printed for MC 15 belongs to another question. The slides use m = 5, which is D.",
              "Extra Q 1 and 2 are Long 58 and 59 of the refined set. They are not in the students' booklet, so the full "
              "question is shown on the slide."]
